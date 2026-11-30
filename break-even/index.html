@@ -479,7 +479,7 @@
     <nav class="breadcrumb"><a href="/">Efficiency leaderboard</a> &rsaquo; Break-even</nav>
     <h1>Which Gas Cars Can Pay for an EV?</h1>
     <p class="subtitle">Enter what your current car costs to fuel and see how much of an electric car's monthly payment that avoided spending would cover. Fuel and electricity costs only.</p>
-    <span class="updated">Updated September 9, 2026</span>
+    <span class="updated">Updated November 30, 2026</span>
   </header>
 
   <main>
@@ -487,18 +487,18 @@
     <!-- Default state is rendered in HTML so the page is meaningful without JS. -->
     <section class="result" id="result" aria-live="polite">
       <div class="result-label" id="resultLabel">FUEL SAVINGS COVER</div>
-      <div class="result-headline" id="resultHeadline">56% of the payment</div>
-      <div class="result-meter"><div class="result-meter-fill" id="resultMeter" style="width: 56%"></div></div>
-      <p class="result-sub" id="resultSub">Driving 1,250 miles a month at 18 MPG on regular fuel costs about $215 in fuel. A 2026 Tesla Model 3 Standard (RWD) would cost about $382 a month — payment plus electricity — leaving roughly $167 a month to find elsewhere.</p>
+      <div class="result-headline" id="resultHeadline">66% of the payment</div>
+      <div class="result-meter"><div class="result-meter-fill" id="resultMeter" style="width: 66%"></div></div>
+      <p class="result-sub" id="resultSub">Driving 1,250 miles a month at 18 MPG on regular fuel costs about $253 in fuel. A 2026 Tesla Model 3 Standard (RWD) would cost about $382 a month — payment plus electricity — leaving roughly $129 a month to find elsewhere.</p>
       <div class="result-stats">
         <div>
           <div class="stat-label">BREAK-EVEN MPG</div>
-          <div class="stat-value" id="statBreakEven">10.1</div>
+          <div class="stat-value" id="statBreakEven">11.9</div>
           <div class="stat-note">at or below this, fuel savings cover it</div>
         </div>
         <div>
           <div class="stat-label">GAS PER MONTH</div>
-          <div class="stat-value" id="statGas">$215</div>
+          <div class="stat-value" id="statGas">$253</div>
           <div class="stat-note" id="statGasNote">18 MPG, regular</div>
         </div>
         <div>
@@ -515,13 +515,13 @@
         <table>
           <tbody id="mathRows">
             <tr><td>Monthly miles</td><td>1,250</td></tr>
-            <tr><td>Gas car — 18 MPG at $3.10/gal regular</td><td>$215.28</td></tr>
+            <tr><td>Gas car — 18 MPG at $3.64/gal regular</td><td>$252.78</td></tr>
             <tr><td>EV energy at battery — 1,250 mi ÷ 4.62 Mi/kWh</td><td>270.6 kWh</td></tr>
             <tr><td>EV energy from the wall — +15% charging overhead</td><td>311.1 kWh</td></tr>
-            <tr><td>EV electricity — 311.1 kWh × $0.1834/kWh</td><td>$57.06</td></tr>
+            <tr><td>EV electricity — 311.1 kWh × $0.1817/kWh</td><td>$56.54</td></tr>
             <tr><td>EV payment</td><td>$325.00</td></tr>
-            <tr><td>EV total per month</td><td>$382.06</td></tr>
-            <tr><td>Break-even MPG — 1,250 × $3.10 ÷ $382.06</td><td>10.1 MPG</td></tr>
+            <tr><td>EV total per month</td><td>$381.54</td></tr>
+            <tr><td>Break-even MPG — 1,250 × $3.64 ÷ $381.54</td><td>11.9 MPG</td></tr>
           </tbody>
         </table>
       </div>
@@ -605,21 +605,21 @@
         <div class="field-row">
           <div>
             <label for="gasRegular">Regular ($/gal)</label>
-            <input type="number" id="gasRegular" value="3.10" min="0" step="0.01" inputmode="decimal" />
+            <input type="number" id="gasRegular" value="3.64" min="0" step="0.01" inputmode="decimal" />
           </div>
           <div>
             <label for="gasMidgrade">Midgrade ($/gal)</label>
-            <input type="number" id="gasMidgrade" value="3.50" min="0" step="0.01" inputmode="decimal" />
+            <input type="number" id="gasMidgrade" value="4.28" min="0" step="0.01" inputmode="decimal" />
           </div>
           <div>
             <label for="gasPremium">Premium ($/gal)</label>
-            <input type="number" id="gasPremium" value="3.90" min="0" step="0.01" inputmode="decimal" />
+            <input type="number" id="gasPremium" value="4.69" min="0" step="0.01" inputmode="decimal" />
           </div>
         </div>
         <div class="field-row">
           <div>
             <label for="elecRate">Electricity ($/kWh)</label>
-            <input type="number" id="elecRate" value="0.1834" min="0" step="0.0001" inputmode="decimal" />
+            <input type="number" id="elecRate" value="0.1817" min="0" step="0.0001" inputmode="decimal" />
           </div>
           <div>
             <label for="overhead">Charging overhead (%) <span class="field-hint">— wall-to-battery loss</span></label>
@@ -700,13 +700,94 @@
 
     // Ranked EPA gas-vehicle comparison set. Populated from
     // data-cache.json -> epa_gas_vehicles by the weekly routine.
-    var GAS_VEHICLES = [];
+    var GAS_VEHICLES = [
+      { name: "2026 Ram 1500 4WD", mpg: 12, grade: "premium" },
+      { name: "2026 Ferrari Purosangue", mpg: 12, grade: "premium" },
+      { name: "2026 Ford F150 RAPTOR R 4WD", mpg: 12, grade: "premium" },
+      { name: "2026 Ford Mustang GTD", mpg: 12, grade: "premium" },
+      { name: "2026 Lamborghini Revuelto", mpg: 12, grade: "premium" },
+      { name: "2026 Dodge Durango AWD", mpg: 13, grade: "premium" },
+      { name: "2026 Cadillac Escalade V AWD", mpg: 13, grade: "premium" },
+      { name: "2026 Chevrolet Corvette ZR1", mpg: 14, grade: "premium" },
+      { name: "2026 Chevrolet Corvette Z06 Carbon Aero", mpg: 14, grade: "premium" },
+      { name: "2026 Rolls-Royce Phantom", mpg: 14, grade: "premium" },
+      { name: "2026 Rolls-Royce Phantom Extended", mpg: 14, grade: "premium" },
+      { name: "2026 Rolls-Royce Ghost", mpg: 14, grade: "premium" },
+      { name: "2026 Rolls-Royce Ghost Extended", mpg: 14, grade: "premium" },
+      { name: "2026 Rolls-Royce Ghost Black Badge", mpg: 14, grade: "premium" },
+      { name: "2026 Rolls-Royce Cullinan", mpg: 14, grade: "premium" },
+      { name: "2026 Rolls-Royce Cullinan Black Badge", mpg: 14, grade: "premium" },
+      { name: "2026 Ferrari 12Cilindri", mpg: 14, grade: "premium" },
+      { name: "2026 Ferrari 12Cilindri Spider", mpg: 14, grade: "premium" },
+      { name: "2026 Jeep Wrangler 4dr 4WD", mpg: 14, grade: "premium" },
+      { name: "2026 Chevrolet Corvette ZR1X", mpg: 14, grade: "premium" },
+      { name: "2026 Ford Mustang Dark Horse SC", mpg: 14, grade: "premium" },
+      { name: "2026 INEOS Automotive Grenadier Trialmaster Edition", mpg: 14, grade: "premium" },
+      { name: "2026 Chevrolet Corvette Z06", mpg: 15, grade: "premium" },
+      { name: "2026 Cadillac CT5 V", mpg: 15, grade: "premium" },
+      { name: "2026 Mercedes-Benz Maybach S680 4matic", mpg: 15, grade: "premium" },
+      { name: "2026 Chevrolet Silverado Mud Terrain Tires 4WD", mpg: 15, grade: "premium" },
+      { name: "2026 Chevrolet Silverado 4WD ZR2", mpg: 15, grade: "premium" },
+      { name: "2026 GMC Sierra Mud Terrain Tires 4WD", mpg: 15, grade: "premium" },
+      { name: "2026 GMC Sierra 4WD AT4X", mpg: 15, grade: "premium" },
+      { name: "2026 Ram 1500 RHO 4WD", mpg: 15, grade: "premium" },
+      { name: "2026 Chevrolet Silverado Cab Chassis 4WD", mpg: 15, grade: "regular" },
+      { name: "2026 GMC Sierra Cab Chassis 4WD", mpg: 15, grade: "regular" },
+      { name: "2026 BMW X5 M Competition", mpg: 15, grade: "premium" },
+      { name: "2026 BMW X6 M Competition", mpg: 15, grade: "premium" },
+      { name: "2026 Mercedes-Benz GLS600 4matic Maybach", mpg: 15, grade: "premium" },
+      { name: "2026 Mercedes-Benz AMG G63", mpg: 15, grade: "premium" },
+      { name: "2026 Ford Bronco Raptor 4WD", mpg: 15, grade: "regular" },
+      { name: "2026 Porsche 911 GT3", mpg: 15, grade: "premium" },
+      { name: "2026 Porsche 911 GT3 Touring", mpg: 15, grade: "premium" },
+      { name: "2026 INEOS Automotive Grenadier", mpg: 15, grade: "premium" },
+      { name: "2026 Aston Martin Vanquish", mpg: 16, grade: "premium" },
+      { name: "2026 Aston Martin Vanquish Volante", mpg: 16, grade: "premium" },
+      { name: "2026 Mercedes-Benz AMG GT 55 4matic Plus (coupe)", mpg: 16, grade: "premium" },
+      { name: "2026 Mercedes-Benz AMG GT 63 4matic Plus (coupe)", mpg: 16, grade: "premium" },
+      { name: "2026 Mercedes-Benz AMG GT 63 PRO 4matic Plus (coupe)", mpg: 16, grade: "premium" },
+      { name: "2026 Mercedes-Benz SL680 Maybach", mpg: 16, grade: "premium" },
+      { name: "2026 Mercedes-Benz AMG SL63 4matic Plus", mpg: 16, grade: "premium" },
+      { name: "2026 Mercedes-Benz AMG SL55 4matic Plus", mpg: 16, grade: "premium" },
+      { name: "2026 Audi RS 7", mpg: 16, grade: "premium" },
+      { name: "2026 Audi RS 6 Avant", mpg: 16, grade: "premium" },
+      { name: "2026 Chevrolet Colorado ZR2 Bison 4WD", mpg: 16, grade: "regular" },
+      { name: "2026 Chevrolet Silverado Mud Terrain Tires (Sport Mode) 4WD", mpg: 16, grade: "regular" },
+      { name: "2026 GMC Canyon AT4X AEV 4WD", mpg: 16, grade: "regular" },
+      { name: "2026 GMC Sierra 4WD", mpg: 16, grade: "premium" },
+      { name: "2026 GMC Sierra 4WD (Municipal)", mpg: 16, grade: "regular" },
+      { name: "2026 GMC Sierra Mud Terrain Tires 4WD (Municipal)", mpg: 16, grade: "regular" },
+      { name: "2026 GMC Sierra Mud Terrain Tires 4WD (Sport Mode)", mpg: 16, grade: "regular" },
+      { name: "2026 Chevrolet Silverado Cab Chassis 2WD", mpg: 16, grade: "regular" },
+      { name: "2026 GMC Sierra Cab Chassis 2WD", mpg: 16, grade: "regular" },
+      { name: "2026 Audi SQ7", mpg: 16, grade: "premium" },
+      { name: "2026 Bentley Bentayga", mpg: 16, grade: "premium" },
+      { name: "2026 Bentley Bentayga EWB", mpg: 16, grade: "premium" },
+      { name: "2026 Land Rover Defender 110", mpg: 16, grade: "premium" },
+      { name: "2026 Land Rover Defender 90", mpg: 16, grade: "premium" },
+      { name: "2026 Land Rover Defender 130", mpg: 16, grade: "premium" },
+      { name: "2026 Mercedes-Benz GLS580 4matic", mpg: 16, grade: "premium" },
+      { name: "2026 Nissan Armada 4WD PRO-4X", mpg: 16, grade: "premium" },
+      { name: "2026 Chevrolet Suburban 2WD", mpg: 16, grade: "premium" },
+      { name: "2026 GMC Yukon XL 2WD", mpg: 16, grade: "premium" },
+      { name: "2026 Aston Martin DBX 727", mpg: 16, grade: "premium" },
+      { name: "2026 Audi SQ8", mpg: 16, grade: "premium" },
+      { name: "2026 Audi RS Q8 Performance", mpg: 16, grade: "premium" },
+      { name: "2026 Cadillac Escalade 4WD", mpg: 16, grade: "premium" },
+      { name: "2026 Chevrolet Tahoe 4WD", mpg: 16, grade: "premium" },
+      { name: "2026 Chevrolet Suburban 4WD", mpg: 16, grade: "premium" },
+      { name: "2026 GMC Yukon 4WD", mpg: 16, grade: "premium" },
+      { name: "2026 GMC Yukon XL 4WD", mpg: 16, grade: "premium" },
+      { name: "2026 Ford F150 RAPTOR 4WD", mpg: 16, grade: "regular" },
+      { name: "2026 Lamborghini Temerario", mpg: 16, grade: "premium" },
+      { name: "2026 Jaguar F-Pace SVR", mpg: 17, grade: "premium" }
+    ];
 
     // Price provenance. gas.as_of === null means the figures are placeholders
     // awaiting the first EIA gasoline refresh, and the UI says so.
     var PRICES = {
-      electricity: { rate: 0.1834, period_label: "June 2026", published_label: "August 2026" },
-      gas: { regular: 3.10, midgrade: 3.50, premium: 3.90, as_of: null }
+      electricity: { rate: 0.1817, period_label: "September 2026", published_label: "November 2026" },
+      gas: { regular: 3.642, midgrade: 4.281, premium: 4.694, as_of: "November 23, 2026" }
     };
 
     var OFFER_STALE_DAYS = 14;
@@ -795,8 +876,8 @@
       var miles = numField("miles", 1250);
       var mpg = Math.max(numField("mpg", 18), 0.1);
       var grade = $("grade").value;
-      var gasPrice = numField("gas" + grade.charAt(0).toUpperCase() + grade.slice(1), 3.10);
-      var elecRate = numField("elecRate", 0.1834);
+      var gasPrice = numField("gas" + grade.charAt(0).toUpperCase() + grade.slice(1), 3.64);
+      var elecRate = numField("elecRate", 0.1817);
       var overhead = Math.min(numField("overhead", 15), 100) / 100;
       var payment = numField("payment", 0);
       var term = Math.max(numField("term", 36), 1);
@@ -868,7 +949,7 @@
         ["Gas car — " + (+r.mpg.toFixed(1)) + " MPG at " + money2(r.gasPrice) + "/gal " + r.grade, money2(r.gasCost)],
         ["EV energy at battery — " + num(r.miles) + " mi ÷ " + r.ev.mpk.toFixed(2) + " Mi/kWh", r.batteryKwh.toFixed(1) + " kWh"],
         ["EV energy from the wall — +" + Math.round(r.overhead * 100) + "% charging overhead", r.wallKwh.toFixed(1) + " kWh"],
-        ["EV electricity — " + r.wallKwh.toFixed(1) + " kWh × $" + numField("elecRate", 0.1834).toFixed(4) + "/kWh", money2(r.elecCost)],
+        ["EV electricity — " + r.wallKwh.toFixed(1) + " kWh × $" + numField("elecRate", 0.1817).toFixed(4) + "/kWh", money2(r.elecCost)],
         ["EV payment" + (basis === "effective" ? " (advertised)" : ""), money2(r.payment)]
       ];
       if (basis === "effective") {
@@ -892,9 +973,9 @@
       if (!GAS_VEHICLES.length) { return; }
 
       var scored = GAS_VEHICLES.map(function (v) {
-        var price = v.grade === "premium" ? numField("gasPremium", 3.90)
-                  : v.grade === "midgrade" ? numField("gasMidgrade", 3.50)
-                  : numField("gasRegular", 3.10);
+        var price = v.grade === "premium" ? numField("gasPremium", 4.69)
+                  : v.grade === "midgrade" ? numField("gasMidgrade", 4.28)
+                  : numField("gasRegular", 3.64);
         var cost = r.miles / v.mpg * price;
         return { v: v, cost: cost, diff: r.evCost - cost };
       }).sort(function (a, b) { return a.diff - b.diff; });

@@ -1,12 +1,12 @@
-# EV Efficiency Tracker — Updated November 23, 2026
+# EV Efficiency Tracker — Updated November 30, 2026
 
 ## Top 20 Most Efficient Electric Cars in the US (EPA-Rated)
 
 Sorted by Mi/kWh descending. **Mi/kWh = EPA range ÷ usable battery capacity.**
 Pack sizes sourced from ev-database.org and manufacturer spec pages.
 ⁺ Tesla does not publicly disclose battery capacity; figures estimated from third-party discharge tests and teardown data.
-EIA US avg. residential electricity rate: **$0.1816/kWh** (August 2026, published October 2026).
-Cost/100mi = (100 ÷ Mi/kWh) × $0.1816
+EIA US avg. residential electricity rate: **$0.1817/kWh** (September 2026, published November 2026).
+Cost/100mi = (100 ÷ Mi/kWh) × $0.1817
 
 | Rank | Vehicle | Range (EPA mi) | Gross kWh | Usable kWh | Mi/kWh | Cost/100mi |
 |------|---------|----------------|-----------|------------|--------|------------|
@@ -23,13 +23,26 @@ Cost/100mi = (100 ÷ Mi/kWh) × $0.1816
 | 11 | 2026 Lucid Air Grand Touring (AWD, 19") | 512 | 118.0 | 117.0 | 4.38 | $4.15 |
 | 12 | 2026 Toyota bZ (FWD, 200 Ah) | 236 | 57.7 | 54.0 | 4.37 | $4.16 |
 | 13 | 2026 Tesla Model Y Standard (RWD, 19") | 303 | 72.0 ⁺ | 69.5 ⁺ | 4.36 | $4.17 |
-| 14 | 2026 Lucid Air Touring (AWD, 20") | 396 | 96.0 | 92.0 | 4.30 | $4.22 |
-| 15 | 2026 Subaru Uncharted (FWD, Premium) | 308 | 74.7 | 72.0 | 4.28 | $4.24 |
-| 16 | 2026 Nissan LEAF 75kWh (18" steel) | 303 | 75.0 | 71.0 | 4.27 | $4.25 |
-| 17 | 2026 Tesla Model Y Standard (AWD) | 294 | 72.0 ⁺ | 69.5 ⁺ | 4.23 | $4.29 |
-| 18 | 2026 Toyota bZ LIMITED (FWD, 191 Ah) | 299 | 74.7 | 71.0 | 4.21 | $4.31 |
-| 19 | 2026 Lexus RZ 350e (FWD, 18") | 301 | 74.7 | 72.0 | 4.18 | $4.34 |
-| 20 | 2026 Toyota bZ LIMITED (FWD, 200 Ah) | 296 | 74.7 | 71.0 | 4.17 | $4.35 |
+| 14 | 2026 Lucid Air Touring (AWD, 20") | 396 | 96.0 | 92.0 | 4.30 | $4.23 |
+| 15 | 2026 Subaru Uncharted (FWD, Premium) | 308 | 74.7 | 72.0 | 4.28 | $4.25 |
+| 16 | 2026 Nissan LEAF 75kWh (18" steel) | 303 | 75.0 | 71.0 | 4.27 | $4.26 |
+| 17 | 2026 Tesla Model Y Standard (AWD) | 294 | 72.0 ⁺ | 69.5 ⁺ | 4.23 | $4.30 |
+| 18 | 2026 Toyota bZ LIMITED (FWD, 191 Ah) | 299 | 74.7 | 71.0 | 4.21 | $4.32 |
+| 19 | 2026 Lexus RZ 350e (FWD, 18") | 301 | 74.7 | 72.0 | 4.18 | $4.35 |
+| 20 | 2026 Toyota bZ LIMITED (FWD, 200 Ah) | 296 | 74.7 | 71.0 | 4.17 | $4.36 |
+
+---
+
+## Changelog vs. November 23, 2026
+
+### New Entrants
+- None.
+
+### Drop-Outs
+- None.
+
+### Electricity Rate
+- EIA rate updated to **$0.1817/kWh** (September 2026, published November 2026) — up from $0.1816/kWh. All Cost/100mi values recalculated.
 
 ---
 

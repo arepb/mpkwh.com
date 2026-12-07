@@ -479,7 +479,7 @@
     <nav class="breadcrumb"><a href="/">Efficiency leaderboard</a> &rsaquo; Break-even</nav>
     <h1>Which Gas Cars Can Pay for an EV?</h1>
     <p class="subtitle">Enter what your current car costs to fuel and see how much of an electric car's monthly payment that avoided spending would cover. Fuel and electricity costs only.</p>
-    <span class="updated">Updated November 30, 2026</span>
+    <span class="updated">Updated December 7, 2026</span>
   </header>
 
   <main>
@@ -487,18 +487,18 @@
     <!-- Default state is rendered in HTML so the page is meaningful without JS. -->
     <section class="result" id="result" aria-live="polite">
       <div class="result-label" id="resultLabel">FUEL SAVINGS COVER</div>
-      <div class="result-headline" id="resultHeadline">66% of the payment</div>
-      <div class="result-meter"><div class="result-meter-fill" id="resultMeter" style="width: 66%"></div></div>
-      <p class="result-sub" id="resultSub">Driving 1,250 miles a month at 18 MPG on regular fuel costs about $253 in fuel. A 2026 Tesla Model 3 Standard (RWD) would cost about $382 a month — payment plus electricity — leaving roughly $129 a month to find elsewhere.</p>
+      <div class="result-headline" id="resultHeadline">64% of the payment</div>
+      <div class="result-meter"><div class="result-meter-fill" id="resultMeter" style="width: 64%"></div></div>
+      <p class="result-sub" id="resultSub">Driving 1,250 miles a month at 18 MPG on regular fuel costs about $243 in fuel. A 2026 Tesla Model 3 Standard (RWD) would cost about $382 a month — payment plus electricity — leaving roughly $138 a month to find elsewhere.</p>
       <div class="result-stats">
         <div>
           <div class="stat-label">BREAK-EVEN MPG</div>
-          <div class="stat-value" id="statBreakEven">11.9</div>
+          <div class="stat-value" id="statBreakEven">11.5</div>
           <div class="stat-note">at or below this, fuel savings cover it</div>
         </div>
         <div>
           <div class="stat-label">GAS PER MONTH</div>
-          <div class="stat-value" id="statGas">$253</div>
+          <div class="stat-value" id="statGas">$243</div>
           <div class="stat-note" id="statGasNote">18 MPG, regular</div>
         </div>
         <div>
@@ -515,13 +515,13 @@
         <table>
           <tbody id="mathRows">
             <tr><td>Monthly miles</td><td>1,250</td></tr>
-            <tr><td>Gas car — 18 MPG at $3.64/gal regular</td><td>$252.78</td></tr>
+            <tr><td>Gas car — 18 MPG at $3.50/gal regular</td><td>$243.40</td></tr>
             <tr><td>EV energy at battery — 1,250 mi ÷ 4.62 Mi/kWh</td><td>270.6 kWh</td></tr>
             <tr><td>EV energy from the wall — +15% charging overhead</td><td>311.1 kWh</td></tr>
             <tr><td>EV electricity — 311.1 kWh × $0.1817/kWh</td><td>$56.54</td></tr>
             <tr><td>EV payment</td><td>$325.00</td></tr>
             <tr><td>EV total per month</td><td>$381.54</td></tr>
-            <tr><td>Break-even MPG — 1,250 × $3.64 ÷ $381.54</td><td>11.9 MPG</td></tr>
+            <tr><td>Break-even MPG — 1,250 × $3.50 ÷ $381.54</td><td>11.5 MPG</td></tr>
           </tbody>
         </table>
       </div>
@@ -787,7 +787,7 @@
     // awaiting the first EIA gasoline refresh, and the UI says so.
     var PRICES = {
       electricity: { rate: 0.1817, period_label: "September 2026", published_label: "November 2026" },
-      gas: { regular: 3.642, midgrade: 4.281, premium: 4.694, as_of: "November 23, 2026" }
+      gas: { regular: 3.505, midgrade: 4.157, premium: 4.562, as_of: "November 30, 2026" }
     };
 
     var OFFER_STALE_DAYS = 14;
